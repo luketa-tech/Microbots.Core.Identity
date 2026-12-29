@@ -32,5 +32,20 @@
     ".opencode/",
     "README.md",
     "Microbots.Core.Identity.slnx"
-  ]
+  ],
+
+  // Servidores MCP (formato V2). Conecta o agente ao Azure DevOps para
+  // leitura de itens de trabalho (PBIs). Credenciais apenas via variaveis
+  // de ambiente; nada de segredos e commitado neste repositorio.
+  "mcpServers": {
+    "azure-devops": {
+      "command": "npx",
+      "args": ["-y", "@microsoft/azure-devops-mcp-server"],
+      "env": {
+        "AZURE_DEVOPS_ORGANIZATION": "Microbots",
+        "AZURE_DEVOPS_PROJECT": "Microbots",
+        "AZURE_DEVOPS_PAT": "${AZURE_DEVOPS_PAT}"
+      }
+    }
+  }
 }

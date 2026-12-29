@@ -54,5 +54,11 @@ $env:AZURE_OPENAI_API_KEY="sua-chave"
 | `test` / `run_tests` | `dotnet test` |
 | `restore` | `dotnet restore` |
 
+### Servidor Azure DevOps MCP
+
+O agente pode ler itens de trabalho (PBIs) do Azure DevOps por meio do
+servidor MCP configurado em `opencode.jsonc` (`mcpServers.azure-devops`).
+Veja `docs/mcp-azure-devops.md` para o setup (sem credenciais no repositorio).
+
 Ao iniciar o Opencode no repositorio, escolha o provedor de modelo e confirme que o
 agente consegue fazer uma pequena mudanca, entao construir e testar (`dotnet build` + `dotnet test`).
