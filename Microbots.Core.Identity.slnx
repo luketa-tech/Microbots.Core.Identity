@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Microbots.Core.Identity.Api/Microbots.Core.Identity.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Microbots.Core.Identity.UnitTests/Microbots.Core.Identity.UnitTests.csproj" />
+  </Folder>
+</Solution>
