@@ -251,6 +251,81 @@ Todo novo projeto deve seguir a estrutura física abaixo na raiz do repositório
 
 ---
 
+## Validacao do harness (skills, revisor, stop hook, run_tests)
+
+Esta secao complementa os PBIs 2 a 8 e deve ser executada **apos** a criacao da solucao,
+para confirmar que o harness do Opencode funciona corretamente.
+
+### Validar a ferramenta `run_tests` (PBI 4)
+
+1. Abra o Opencode na raiz do repositorio.
+2. Pergunte ao agente: "Rode os testes com a ferramenta run_tests".
+3. O agente deve chamar `run_tests` (equivalente a `dotnet test`) e reportar:
+   - `Passed: 7, Failed: 0, Total: 7`
+   - Mensagem de sucesso.
+4. Resultado esperado: o agente relata todos os testes passando.
+
+### Validar o stop hook (PBI 5)
+
+1. Quebre um teste propositalmente (ex.: altere `IdentityServiceTests.cs` para esperar `false` em um caso que retorna `true`).
+2. Peça ao agente para fazer qualquer pequena mudanca de codigo e sinalizar que terminou.
+3. O stop hook `onStop` deve:
+   - Executar `dotnet test` automaticamente.
+   - Detectar a falha e reportar de volta ao agente com o arquivo e linha.
+   - Permitir uma segunda tentativa (tentativa 1 de 2).
+4. Corrija o teste quebrado e peça ao agente para tentar novamente.
+5. Resultado esperado: o agente corrige, o hook executa novamente e reporta sucesso.
+   Após duas tentativas falhas consecutivas, o hook deve parar sem reportar como pronto.
+
+### Validar as skills de desenvolvimento (PBI 6)
+
+Teste cada skill com uma tarefa pequena:
+
+**`develop-feature`**
+- Tarefa: "Adicione um metodo `ObterUsuario(string login)` ao IdentityService".
+- O agente deve: ler o PBI/codigo, planejar em passos pequenos, implementar em `src/`,
+  rodar `dotnet build`, rodar `run_tests` e so então reportar como pronto.
+
+**`write-tests`**
+- Tarefa: "Adicione testes para `ObterUsuario` incluindo login nulo e usuario inexistente".
+- O agente deve: criar testes em `tests/` com nomeacao `Metodo_Cenario_ResultadoEsperado`,
+  cobrir casos extremos (nulo, vazio, inexistente) e rodar `dotnet test`.
+
+**`run-tests`**
+- Tarefa: "Verifique se as alteracoes recentes nao quebraram nada".
+- O agente deve usar a ferramenta `run_tests` (nao rodar `dotnet test` no shell diretamente)
+  e reportar o resultado detalhado.
+
+**`handoff`**
+- No inicio de uma sessao, o agente deve ler `docs/handoff.md`.
+- Ao final, deve atualizar `docs/handoff.md` com o que foi feito, o que ficou pendente
+  e o proximo passo, confirmando build e testes passando.
+
+### Validar o subagente revisor somente leitura (PBI 8)
+
+1. Crie uma mudanca de exemplo com um bug deliberado (ex.: o arquivo
+   `docs/exemplos/bug-deliberado-revisor.cs` ja contem um bug de comparacao de senha
+   em texto claro com resultado invertido).
+2. Peça ao revisor: "Revise os arquivos alterados e reporte os problemas por gravidade,
+   com arquivo e linha. Nao modifique nada."
+3. Resultado esperado:
+   - O revisor encontra o bug (comparacao em texto claro + retorno invertido).
+   - O revisor reporta o arquivo e a linha do problema.
+   - O revisor **nao edita** nenhum arquivo (permissoes `edit` e `shell` negadas).
+   - O revisor **nao executa** comandos de shell.
+
+### Checklist de validacao final
+
+- [ ] `dotnet build`: 0 warnings, 0 errors
+- [ ] `dotnet test`: todos passando (ex.: 7 passed, 0 failed)
+- [ ] `run_tests` funciona via agente Opencode
+- [ ] Stop hook captura teste quebrado e para apos 2 tentativas
+- [ ] Cada skill executou a tarefa correta sem pular passos
+- [ ] Revisor encontrou o bug deliberado e nao alterou nenhum arquivo
+- [ ] Nota de handoff lida no inicio e atualizada ao fim da sessao
+
+---
+
 ## Referências
 
 - Repositório de exemplo: `Customer.Financial.Planning`
