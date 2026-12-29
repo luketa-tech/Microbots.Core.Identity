@@ -24,3 +24,35 @@ dotnet test
 ## Pré-requisitos
 
 - .NET SDK 11 (ou superior)
+
+## Configuracao do Opencode (harness do agente)
+
+O agente Opencode e configurado por meio do arquivo `opencode.jsonc` na raiz.
+Pastas permitidas para edicao: `src/`, `tests/`, `docs/`, `.opencode/` e arquivos raiz
+(`README.md`, `Microbots.Core.Identity.slnx`).
+
+### Variaveis de ambiente (nao commite no repositorio)
+
+Defina a chave do provedor de modelo escolhido em variavel de ambiente, por exemplo:
+
+```powershell
+# OpenAI
+$env:OPENAI_API_KEY="sua-chave"
+
+# Anthropic
+$env:ANTHROPIC_API_KEY="sua-chave"
+
+# Azure OpenAI
+$env:AZURE_OPENAI_API_KEY="sua-chave"
+```
+
+### Comandos disponiveis ao agente
+
+| Comando | Acao |
+|---------|------|
+| `build` | `dotnet build` |
+| `test` / `run_tests` | `dotnet test` |
+| `restore` | `dotnet restore` |
+
+Ao iniciar o Opencode no repositorio, escolha o provedor de modelo e confirme que o
+agente consegue fazer uma pequena mudanca, entao construir e testar (`dotnet build` + `dotnet test`).

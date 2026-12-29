@@ -1,0 +1,36 @@
+// Configuracao do harness Opencode para o projeto Microbots.Core.Identity
+// Mantenha chaves de API fora deste arquivo. Use variaveis de ambiente
+// (ex.: OPENAI_API_KEY, ANTHROPIC_API_KEY, AZURE_OPENAI_API_KEY).
+{
+  // Provedor de modelo: ajuste conforme a escolha da equipe.
+  // Exemplos suportados: "openai", "anthropic", "azure", "google", "ollama".
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5",
+    "apiKeyEnv": "OPENAI_API_KEY"
+  },
+
+  // Permissoes globais do agente para este repositorio
+  "permissions": {
+    "edit": "allow",
+    "shell": "allow"
+  },
+
+  // Comandos expostos ao agente
+  "commands": {
+    "build": "dotnet build",
+    "test": "dotnet test",
+    "run_tests": "dotnet test",
+    "restore": "dotnet restore"
+  },
+
+  // Pastas que o agente pode editar livremente
+  "allowedPaths": [
+    "src/",
+    "tests/",
+    "docs/",
+    ".opencode/",
+    "README.md",
+    "Microbots.Core.Identity.slnx"
+  ]
+}
