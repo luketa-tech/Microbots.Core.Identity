@@ -35,6 +35,10 @@ dotnet test    # Execucao dos testes (XUnit)
 4. Qualquer novo projeto de codigo deve ficar em `src/`; qualquer projeto de teste em `tests/`.
 5. Mantenha a estrutura espelhada entre o disco e os Solution Folders do Visual Studio (`src`, `tests`, `.opencode`).
 
+## Nota de handoff
+
+Antes de iniciar qualquer trabalho, leia `docs/handoff.md` para saber o que esta em andamento e qual o proximo passo. Ao terminar a sessao, atualize `docs/handoff.md` com o que foi feito, o que ficou pendente e o proximo passo, de modo que outra sessao continue sem explicacao extra. Confirme que `dotnet build` e `dotnet test` estao passando antes de encerrar.
+
 ## Duvida de localizacao
 
 Se um novo recurso nao couber em `src/Microbots.Core.Identity.Api/`, pergunte ao agente para onde ele deve ir e atualize este mapa antes de implementar.
